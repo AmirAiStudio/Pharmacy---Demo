@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply antialiased selection:bg-blue-500 selection:text-white;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .password-asterisk {
+    -webkit-text-security: asterisk;
+    text-security: asterisk;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-500/20 rounded-full hover:bg-slate-500/40 transition-all;
+  }
+
+  .ecg-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='400' viewBox='0 0 1000 400'%3E%3Cpath d='M0 200 L350 200 L400 50 L450 350 L500 200 L1000 200' fill='none' stroke='currentColor' stroke-width='4'/%3E%3Cpath d='M300 180 v40 M280 200 h40' fill='none' stroke='currentColor' stroke-width='4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 150% auto;
+    filter: blur(8px);
+    opacity: 0.4;
+  }
+
+  .dark .ecg-pattern {
+    color: #60a5fa; /* Light Blue (أزرق فاتح) for dark mode */
+  }
+
+  html:not(.dark) .ecg-pattern {
+    color: #2563eb; /* Blue (أزرق) for light mode */
+  }
+}
